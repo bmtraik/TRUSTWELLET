@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AITRO Wallet UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Screen 1: Home -->
+        <div id="screen-home" class="screen active">
+            <header class="app-header home-header">
+                <div class="header-section header-left-icons">
+                    <img src="https://cdn-icons-png.flaticon.com/128/2822/2822682.png" alt="History" class="header-action-icon" style="width: 22px; height: 22px; cursor: pointer;" title="History" onclick="alert('History screen not yet implemented, but transaction log is functional for coin details.');">
+                    <img src="https://cdn-icons-png.flaticon.com/128/6927/6927609.png" alt="Scan QR" class="header-action-icon" style="width: 22px; height: 22px; cursor: pointer;" title="Scan QR" onclick="alert('QR Scanner not yet implemented.');">
+                </div>
+                <div class="header-section header-title-container"> <span>AITRO</span> <i class="fas fa-chevron-down title-chevron"></i> </div>
+                <div class="header-section header-right-search"> <i class="fas fa-search header-action-icon"></i> </div>
+            </header>
+            <main class="content">
+                <div class="balance-section"> <div class="total-balance" id="mainTotalBalance">$0.00</div> <div class="balance-change negative" id="mainBalanceChange"> <i class="fas fa-arrow-down"></i> $0.00 (-2.49%) </div> </div>
+                <div class="action-icons">
+                    <div class="action-item" onclick="navigateTo('screen-send-select')"> <div class="icon-bg-action-main"> <i class="fas fa-arrow-up action-icon-inner"></i> </div> <span class="action-text">Send</span> </div>
+                    <div class="action-item" onclick="navigateTo('screen-receive')"> <div class="icon-bg-action-main"> <i class="far fa-clone action-icon-inner"></i> </div> <span class="action-text">Receive</span> </div>
+                    <div class="action-item" onclick="navigateTo('screen-select-purchase-asset', { flow: 'buy' })"> <div class="icon-bg-action-main buy-bg"> <i class="fas fa-bolt action-icon-inner buy-icon"></i> </div> <span class="action-text">Buy</span> </div>
+                    <div class="action-item" onclick="navigateTo('screen-sell')"> <div class="icon-bg-action-main"> <i class="fas fa-store action-icon-inner"></i> </div> <span class="action-text">Sell</span> </div>
+                </div>
+                <h3 class="section-title">Trending</h3>
+                <div class="trending-cards">
+                    <div class="trending-card">
+                        <img src="https://img.icons8.com/?size=64&id=103758&format=png" alt="Trending Coin 1" class="coin-icon-small">
+                        <div class="card-info">
+                            <span class="coin-name">KOGE</span>
+                            <span class="coin-volume">$486.08M</span>
+                        </div>
+                        <div class="coin-price-change">
+                            <span class="price">$56.91</span>
+                            <span class="change positive">+3.35%</span>
+                        </div>
+                    </div>
+                    <div class="trending-card">
+                        <img src="https://cdn-icons-png.flaticon.com/128/6369/6369557.png" alt="Trending Coin 2" class="coin-icon-small">
+                        <div class="card-info">
+                            <span class="coin-name">B2</span>
+                            <span class="coin-volume">$403.06M</span>
+                        </div>
+                         <div class="coin-price-change">
+                            <span class="price">$1.23</span>
+                            <span class="change negative">-1.15%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="tabs-container"> <div class="tabs"> <button class="tab-link active" onclick="openTab(event, 'cryptoContent')">Crypto</button> <button class="tab-link" onclick="openTab(event, 'nftsContent')">NFTs</button> </div> <i class="fas fa-sliders-h filter-icon"></i> </div>
+                <div id="cryptoContent" class="tab-content active">
+                    <div class="crypto-list">
+                        <div class="crypto-list-item" data-asset-id="usdt_bnb"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png" alt="BNB SC Overlay" class="coin-overlay-icon bnb-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag">BNB Smart Chain</span> </div> <span class="value-change">$1.00 <span class="change positive">+0.01%</span></span> </div> <div class="balance"> <span class="amount" id="balance_usdt_bnb">0</span> <span class="usd-value" id="usd_value_usdt_bnb">$0.00</span> </div> </div>
+                        <div class="crypto-list-item" data-asset-id="usdt_tron"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT on Tron" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png" alt="Tron Overlay" class="coin-overlay-icon tron-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag tron-network-tag">Tron</span> </div> <span class="value-change">$1.08 <span class="change negative">-0.13%</span></span> </div> <div class="balance"> <span class="amount" id="balance_usdt_tron">0</span> <span class="usd-value" id="usd_value_usdt_tron">$0.00</span> </div> </div>
+                        <div class="crypto-list-item" data-asset-id="usdt_eth"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT on Ethereum" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png" alt="Ethereum Overlay" class="coin-overlay-icon eth-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag eth-network-tag">Ethereum</span> </div> <span class="value-change">$1.00 <span class="change negative">-0.01%</span></span> </div> <div class="balance"> <span class="amount" id="balance_usdt_eth">0</span> <span class="usd-value" id="usd_value_usdt_eth">$0.00</span> </div> </div>
+                    </div>
+                </div>
+                <div id="nftsContent" class="tab-content"> <p style="text-align: center; padding: 20px; color: var(--secondary-text);">NFTs content will appear here.</p> </div>
+                <button class="manage-crypto-btn">Manage crypto</button>
+            </main>
+        </div>
+
+        <!-- Screen Coin Detail -->
+        <div id="screen-coin-detail" class="screen"> <header class="app-header header-with-back"> <i class="fas fa-arrow-left" onclick="goBackToPreviousScreenOrHome()"></i> <div class="coin-detail-header-title"> <span id="coinDetailName">USDT</span> <div class="coin-detail-network-info"> <span id="coinDetailBep" class="bep-badge">BEP20</span> <span id="coinDetailNetwork">BNB Smart Chain</span> </div> </div> <i class="fas fa-info-circle header-action-icon" id="coinDetailInfoIcon"></i> </header> <main class="content coin-detail-content"> <a href="#" id="coinDetailLearnMore" class="learn-more-header-link">Learn more</a> <div class="coin-detail-balance-section"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="Coin" id="coinDetailIcon" class="coin-detail-main-icon"> <div class="coin-detail-amount" id="coinDetailAmount">0.00 USDT</div> <div class="coin-detail-usd-value" id="coinDetailUsdValue">≈ $0.00</div> </div> <div class="coin-detail-actions"> <div class="action-item" id="coinDetailSend"> <div class="icon-bg-action-main"><i class="fas fa-arrow-up action-icon-inner"></i></div> <span class="action-text">Send</span> </div> <div class="action-item" id="coinDetailReceive" onclick="navigateTo('screen-receive')"> <div class="icon-bg-action-main"><i class="fas fa-arrow-down action-icon-inner"></i></div> <span class="action-text">Receive</span> </div> <div class="action-item" id="coinDetailSwap" onclick="navigateTo('screen-swap')"> <div class="icon-bg-action-main"><i class="fas fa-exchange-alt action-icon-inner"></i></div> <span class="action-text">Swap</span> </div> <div class="action-item" id="coinDetailBuy" onclick="navigateTo('screen-select-purchase-asset')"> <div class="icon-bg-action-main buy-bg"><i class="fas fa-bolt action-icon-inner buy-icon"></i></div> <span class="action-text">Buy</span> </div> <div class="action-item" id="coinDetailSell"> <div class="icon-bg-action-main"><i class="fas fa-store action-icon-inner"></i></div> <span class="action-text">Sell</span> </div> </div> <div class="yield-banner" id="coinDetailYieldBanner"> <img src="https://via.placeholder.com/40x40/007AFF/FFFFFF?Text=Yield" alt="Yield" class="yield-icon"> <div class="yield-text"> <p>Earn yield on your <span id="yieldCoinName">USDT</span> with Stablecoin Market</p> <a href="#">Earn now</a> </div> <i class="fas fa-chevron-right"></i> </div> <div class="transaction-history" id="transactionHistoryContainer"> </div> </main> <footer class="coin-detail-footer"> <div class="current-price-section"> <span id="footerCoinName">USDT</span> price <div class="price-value-graph"> <span id="footerCoinPrice">$1.00</span> <span id="footerCoinChange" class="positive">0.00%</span> <div class="mini-graph-placeholder"> <svg viewBox="0 0 100 30" class="sparkline"> <polyline fill="none" stroke="var(--positive-green)" stroke-width="1.5" points="0,15 10,20 20,10 30,18 40,12 50,22 60,15 70,8 80,16 90,10 100,15" /> </svg> </div> </div> </div> </footer> </div>
+        
+        <!-- Screen: Select Asset to Purchase -->
+        <div id="screen-select-purchase-asset" class="screen"> <header class="app-header header-with-back"> <i class="fas fa-arrow-left" onclick="goBack()"></i> <h2>Select Asset to Purchase</h2> <div></div> </header> <main class="content"> <div class="search-bar-container"> <i class="fas fa-search"></i> <input type="text" id="purchaseCoinSearch" placeholder="Search coin to purchase"> </div> <h3 class="list-section-title">Available Assets</h3> <div class="crypto-list" id="purchaseCryptoListContainer"> <p style="text-align:center; color: var(--secondary-text);">Loading available assets...</p> </div> </main> </div>
+        
+        <!-- Screen: Purchase Amount -->
+        <div id="screen-purchase-amount" class="screen" data-current-asset-id="" data-current-coin-price=""> <header class="app-header header-with-back"> <i class="fas fa-arrow-left" onclick="goBack()"></i> <div class="buy-amount-header-title"> <span id="purchaseAmountCoinName">Purchase USDT</span> <div class="buy-amount-network-info"> <span id="purchaseAmountNetworkProtocol">TRC20</span> | <span id="purchaseAmountNetworkName">Tron</span> </div> </div> <div class="header-right-icons-buy"> <img src="https://flagcdn.com/w40/us.png" alt="Currency" class="currency-flag-icon"> <i class="fas fa-info-circle header-action-icon"></i> </div> </header> <main class="content buy-amount-content"> <div class="buy-current-balance-display"> Balance: <span id="purchaseCoinCurrentBalance">0.00 USDT</span> </div> <div class="buy-amount-input-area"> <span class="buy-amount-currency-symbol" id="purchaseAmountInputSymbol">$</span> <input type="text" id="purchase-amount-input-value" class="buy-amount-large-input" value="0" placeholder="0" inputmode="decimal"> <span class="buy-amount-coin-symbol-display" id="purchaseAmountCoinSymbolDisplay">USD</span> </div> <div class="buy-equivalent-amount" id="purchaseEquivalentAmountDisplay"> ≈ 0.00 USDT </div> <p class="input-error-message" id="purchaseErrorMessage" style="display: none;">Exceeds limit</p> </main> <footer class="buy-amount-footer"> <button class="purchase-action-button disabled-state" id="confirmPurchaseAmountButton"> Purchase </button> </footer> </div>
+        
+        <!-- Screen: Sell (Select Asset to Sell) -->
+        <div id="screen-sell" class="screen">
+            <header class="app-header header-with-back">
+                <i class="fas fa-arrow-left" onclick="goBack()"></i>
+                <h2>Sell Crypto</h2>
+                <div></div>
+            </header>
+            <main class="content">
+                <div class="search-bar-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="sellCoinSearch" placeholder="Search coin to sell">
+                </div>
+                <h3 class="list-section-title">Your Assets</h3>
+                <div class="crypto-list" id="sellCryptoListContainer">
+                    <p style="text-align:center; color: var(--secondary-text);">Loading your assets...</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Screen: Sell Amount -->
+        <div id="screen-sell-amount" class="screen" data-current-asset-id="" data-current-coin-price="" data-current-coin-balance="" data-current-network-name="">
+            <header class="app-header header-with-back">
+                <i class="fas fa-arrow-left" onclick="goBack()"></i>
+                <div class="buy-amount-header-title"> <!-- Reusing class for structure -->
+                    <span id="sellAmountCoinName">Sell USDT</span>
+                    <div class="buy-amount-network-info"> <!-- Reusing class for structure -->
+                        <span id="sellAmountNetworkProtocol">TRC20</span> | <span id="sellAmountNetworkName">Tron</span>
+                    </div>
+                </div>
+                <div></div> 
+            </header>
+            <main class="content buy-amount-content"> <!-- Reusing class for centering & padding -->
+                <div class="buy-current-balance-display">
+                    Balance: <span id="sellCoinCurrentBalance">0.00 USDT</span>
+                </div>
+                <div class="sell-amount-input-group">
+                    <div class="buy-amount-input-area">
+                        <input type="text" id="sell-amount-input-value" class="buy-amount-large-input" placeholder="0.00" inputmode="decimal">
+                        <span class="buy-amount-coin-symbol-display" id="sellAmountCoinSymbolDisplay">USDT</span>
+                    </div>
+                    <button class="max-btn-inline" id="sellMaxButton">Max</button>
+                </div>
+                <div class="buy-equivalent-amount" id="sellEquivalentAmountDisplay">
+                    ≈ $0.00
+                </div>
+                <p class="input-error-message" id="sellErrorMessage" style="display: none;">Insufficient balance</p>
+            </main>
+            <footer class="buy-amount-footer">
+                <button class="purchase-action-button disabled-state" id="previewSellButton">
+                    Preview Sell
+                </button>
+            </footer>
+        </div>
+
+        <!-- Screen: Sell Confirmation -->
+        <div id="screen-sell-confirmation" class="screen">
+            <header class="app-header header-with-back">
+                <i class="fas fa-times" onclick="goBack()"></i>
+                <h2>Confirm Sell</h2>
+                <div></div> 
+            </header>
+            <main class="content transfer-confirmation-content"> <!-- Reusing class for layout -->
+                <div class="transfer-amount-section"> <!-- Reusing class for layout -->
+                    <div class="transfer-coin-amount" id="confirmSellCoinAmount">-0.00 COIN</div>
+                    <div class="transfer-usd-equivalent" id="confirmSellUsdEquivalent">≈ $0.00</div>
+                </div>
+                <div class="transfer-details-list"> <!-- Reusing class for layout -->
+                    <div class="transfer-detail-item">
+                        <span class="detail-label">Asset</span>
+                        <span class="detail-value" id="confirmSellAsset">COIN (Network)</span>
+                    </div>
+                    <div class="transfer-detail-item">
+                        <span class="detail-label">From</span>
+                        <span class="detail-value" id="confirmSellFromWallet">My Wallet</span>
+                    </div>
+                    <div class="transfer-detail-item">
+                        <span class="detail-label">Receiving To</span>
+                        <span class="detail-value" id="confirmSellReceivingTo">USD Balance</span>
+                    </div>
+                    <div class="transfer-detail-item">
+                        <span class="detail-label">Processing Fee (<span id="sellFeePercentageRate">0.1</span>%)</span>
+                        <span class="detail-value" id="confirmSellProcessingFee">$0.00</span>
+                    </div>
+                    <hr style="border: none; border-top: 0.5px solid var(--border-color); margin: 5px 16px;">
+                    <div class="transfer-detail-item" style="padding-top: 10px;">
+                        <span class="detail-label" style="font-weight: 600;">You will receive (approx.)</span>
+                        <span class="detail-value" style="font-weight: 600; color: var(--primary-text);" id="confirmSellTotalReceive">
+                            $0.00
+                        </span>
+                    </div>
+                </div>
+            </main>
+            <footer class="transfer-confirmation-footer"> <!-- Reusing class for layout -->
+                <button class="confirm-final-action-button" id="confirmSellFinalButton">
+                    Confirm Sell
+                </button>
+            </footer>
+        </div>
+
+        <!-- Screen: Receive (Modified) -->
+        <div id="screen-receive" class="screen">
+            <header class="app-header header-with-back">
+                <i class="fas fa-arrow-left" onclick="goBack()"></i>
+                <h2>Receive</h2>
+                <div></div>
+            </header>
+            <main class="content">
+                <div class="search-bar-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="receiveCoinSearch" placeholder="Search coin">
+                </div>
+                <button class="dropdown-btn">All Networks <i class="fas fa-chevron-down small-icon"></i></button>
+                
+                <div id="receiveCryptoListContainer" class="selectable-crypto-list">
+                    <!-- Assets will be populated here by JavaScript -->
+                    <p style="text-align:center; color: var(--secondary-text); padding: 20px 0;">Loading your addresses...</p>
+                </div>
+            </main>
+        </div>
+
+        <div id="screen-trending-tokens" class="screen"> <header class="app-header plain-header"> <h2>Trending tokens</h2> </header> <div class="filter-bar" style="padding: 10px 16px; display:flex; gap: 8px; overflow-x:auto;"> <button class="filter-btn" style="padding: 6px 12px; border-radius: 15px; border: 1px solid var(--border-color); background:transparent;">24H <i class="fas fa-chevron-down small-icon"></i></button> <button class="filter-btn active" style="padding: 6px 12px; border-radius: 15px; border: 1px solid var(--action-blue); background:var(--action-blue); color:white;">All</button> <button class="filter-btn" style="padding: 6px 12px; border-radius: 15px; border: 1px solid var(--border-color); background:transparent; display:flex; align-items:center; gap:4px;"><img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png" class="filter-coin-icon" style="width:16px; height:16px; border-radius:50%;" alt="BNB">BNB Smart Chain</button> <button class="filter-btn" style="padding: 6px 12px; border-radius: 15px; border: 1px solid var(--border-color); background:transparent; display:flex; align-items:center; gap:4px;"><img src="https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png" class="filter-coin-icon" style="width:16px; height:16px; border-radius:50%;" alt="SOL">Solana</button> </div> <main class="content no-padding-top"> <div class="token-list-header" style="display:flex; justify-content:space-between; padding: 8px 16px; color: var(--secondary-text); font-size:13px;"> <span>Volume</span> <span>% Price change</span> </div> <div class="trending-token-list"> <div class="trending-token-item" style="display:flex; align-items:center; padding:12px 16px; border-bottom:0.5px solid var(--border-color);"> <div class="token-info" style="flex-grow:1; display:flex; align-items:center; gap:10px;"> <span class="bep20-badge" style="background-color: var(--network-tag-bg); color:var(--secondary-text); font-size:10px; padding:2px 6px; border-radius:8px;">BEP20</span> <img src="https://via.placeholder.com/36/E0E0E0/B0B0B0?text=ZK" alt="ZK" class="coin-icon" style="width:36px;height:36px;margin-right:0;"> <div class="text-details" style="display:flex; flex-direction:column;"> <span class="name" style="font-weight:600;">ZK</span> <span class="volume" style="font-size:13px; color: var(--secondary-text);">$2.87B</span> </div> </div> <div class="token-price-change" style="text-align:right;"> <span class="price" style="font-weight:600; display:block;">$2.03</span> <span class="change positive" style="font-size:13px;">0.27%</span> </div> </div> </div> </main> </div>
+        <div id="screen-swap" class="screen"> <header class="app-header"> <h2>Swap</h2> <i class="fas fa-cog"></i> </header> <main class="content swap-content" style="padding:16px;"> <div class="swap-panel" style="background-color:var(--card-bg); border-radius:12px; padding:16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"> <div class="swap-section from-section" style="margin-bottom:12px;"> <div class="label-line" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:14px; color:var(--secondary-text);"> <span>From</span> <button class="network-select" style="background:none; border:none; color:var(--primary-text); font-size:13px; display:flex; align-items:center; gap:4px;"><i class="fab fa-ethereum"></i> Ethereum <i class="fas fa-chevron-down small-icon"></i></button> </div> <div class="coin-select-amount" style="display:flex; align-items:center; background-color:var(--screen-bg); padding:10px; border-radius:8px;"> <button class="coin-selector" style="background:none; border:none; display:flex; align-items:center; gap:8px; font-size:16px; font-weight:500; flex-grow:1;"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/7083.png" alt="UNI" class="coin-icon" style="width:32px;height:32px;margin-right:0;"> <span>UNI</span> <i class="fas fa-chevron-right small-icon"></i> </button> <div class="amount-input-container" style="display:flex; flex-direction:column; align-items:flex-end;"> <input type="number" value="0" class="amount-input" style="border:none; background:none; font-size:18px; font-weight:600; text-align:right; width:100px; outline:none;"> <button class="buy-btn-inline" style="background:none;border:none;color:var(--action-blue);font-size:13px;font-weight:500;">Buy</button> </div> </div> </div> <div class="swap-direction-icon-container" style="display:flex; justify-content:center; margin:8px 0;"> <div class="swap-direction-icon" style="width:36px; height:36px; border-radius:50%; background-color:var(--icon-bg-action-main); display:flex; align-items:center; justify-content:center; border:3px solid var(--app-bg); box-shadow: 0 1px 2px rgba(0,0,0,0.1);"> <i class="fas fa-exchange-alt" style="color:var(--action-icon-inner-color); transform:rotate(90deg);"></i> </div> </div> <div class="swap-section to-section" style="margin-bottom:12px;"> <div class="label-line" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:14px; color:var(--secondary-text);"> <span>To</span> <button class="network-select" style="background:none; border:none; color:var(--primary-text); font-size:13px; display:flex; align-items:center; gap:4px;"><i class="fab fa-ethereum"></i> Ethereum <i class="fas fa-chevron-down small-icon"></i></button> </div> <div class="coin-select-amount" style="display:flex; align-items:center; background-color:var(--screen-bg); padding:10px; border-radius:8px;"> <button class="coin-selector" style="background:none; border:none; display:flex; align-items:center; gap:8px; font-size:16px; font-weight:500; flex-grow:1;"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png" alt="ETH" class="coin-icon" style="width:32px;height:32px;margin-right:0;"> <span>ETH</span> <i class="fas fa-chevron-right small-icon"></i> </button> <div class="amount-display-container" style="display:flex; flex-direction:column; align-items:flex-end;"> <span class="amount-display" style="font-size:18px; font-weight:600;">0</span> <span class="usd-equivalent" style="font-size:13px; color:var(--secondary-text);">$0.00</span> </div> </div> </div> <div class="conversion-rate" style="font-size:13px; color:var(--secondary-text); text-align:center; display:flex; align-items:center; justify-content:center; gap:6px;"> <i class="fas fa-circle small-icon-dot" style="font-size:6px;"></i> 1 ETH ≈ 415.400948 UNI <i class="fas fa-sync-alt small-icon" style="cursor:pointer;"></i> </div> </div> <button class="btn-primary-app full-width-btn" style="margin-top:20px; background-color:var(--next-button-enabled-bg); color:white; border:none; border-radius:25px; padding:15px; font-size:17px; font-weight:600; cursor:pointer;">Continue</button> </main> </div>
+        <div id="screen-earn" class="screen"> <header class="earn-header-tabs" style="display:flex; justify-content:space-around; padding:10px 0; border-bottom:0.5px solid var(--border-color);"> <button class="earn-tab-link active" style="background:none; border:none; font-size:16px; font-weight:500; color:var(--action-blue); padding-bottom:8px; border-bottom:2px solid var(--action-blue);">Earn Hub</button> <button class="earn-tab-link" style="background:none; border:none; font-size:16px; font-weight:500; color:var(--secondary-text); padding-bottom:8px; border-bottom:2px solid transparent;">Launchpool</button> <button class="earn-tab-link" style="background:none; border:none; font-size:16px; font-weight:500; color:var(--secondary-text); padding-bottom:8px; border-bottom:2px solid transparent;">My Earnings</button> </header> <main class="content"> <div class="earn-banner" style="background-color:var(--card-bg); border-radius:12px; padding:16px; display:flex; align-items:center; gap:12px; margin-bottom:20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"> <img src="https://via.placeholder.com/64/E0E0E0/B0B0B0?text=Earn" alt="Earn Banner illustration" class="earn-banner-img" style="width:64px;height:64px;border-radius:8px;"> <div class="banner-text" style="flex-grow:1;"> <h4 style="margin:0 0 4px 0; font-size:15px; font-weight:600;">Start Earning on Your Stablecoins</h4> <a href="#" class="learn-more-link" style="color:var(--action-blue); font-size:13px; text-decoration:none; font-weight:500;">Learn more</a> </div> <i class="fas fa-chevron-right" style="color:var(--secondary-text);"></i> </div> <div class="earn-section" style="margin-bottom:20px;"> <div class="earn-section-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"> <h3 style="margin:0; font-size:18px; font-weight:700;">Stablecoin Earn</h3> <i class="fas fa-chevron-right" style="color:var(--secondary-text);"></i> </div> <p class="earn-section-subtitle" style="font-size:13px; color:var(--secondary-text); margin:0 0 10px 0;">Earn stablecoin with flexibility and low risk</p> <div class="earn-item-list"> <div class="earn-item" style="display:flex; align-items:center; padding:10px 0; border-bottom:0.5px solid var(--border-color);"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT" class="coin-icon" style="width:36px;height:36px;"> <div class="info" style="flex-grow:1; margin-left:10px;"> <span class="name" style="font-weight:600; display:flex; align-items:center; gap:6px;">USDT <span class="bonus-tag" style="background-color:var(--bonus-tag-bg); color:var(--bonus-tag-text); font-size:10px; padding:2px 6px; border-radius:8px; font-weight:500;">Bonus</span></span> <span class="sub-name" style="font-size:13px; color:var(--secondary-text);">Ethereum</span> </div> <span class="apy green-text" style="font-weight:600; font-size:14px;">3.47% - 4.07% APY</span> </div> </div> </div> <div class="earn-section"> <div class="earn-section-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;"> <h3 style="margin:0; font-size:18px; font-weight:700;">Native Staking</h3> <i class="fas fa-chevron-right" style="color:var(--secondary-text);"></i> </div> <p class="earn-section-subtitle" style="font-size:13px; color:var(--secondary-text); margin:0 0 10px 0;">Stake and Delegate coins to earn rewards</p> <div class="earn-item-list"> <div class="earn-item" style="display:flex; align-items:center; padding:10px 0;"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png" alt="ETH" class="coin-icon" style="width:36px;height:36px;"> <div class="info" style="flex-grow:1; margin-left:10px;"> <span class="name" style="font-weight:600;">ETH</span> <span class="sub-name" style="font-size:13px; color:var(--secondary-text);">Ethereum</span> </div> <span class="apy green-text" style="font-weight:600; font-size:14px;">3.3% APR</span> </div> </div> </div> </main> </div>
+        <div id="screen-send-select" class="screen"> <header class="app-header header-with-back"> <i class="fas fa-arrow-left" onclick="goBack()"></i> <h2>Send</h2> <div></div> </header> <main class="content"> <div class="search-bar-container"> <i class="fas fa-search"></i> <input type="text" placeholder="Search"> </div> <button class="dropdown-btn">All Networks <i class="fas fa-chevron-down small-icon"></i></button> <div class="crypto-list"> <div class="crypto-list-item" data-coin="USDT" data-network="BNB Smart Chain" data-asset-id="usdt_bnb" data-icon-src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1839.png" alt="BNB SC Overlay" class="coin-overlay-icon bnb-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag">BNB Smart Chain</span> </div> </div> <div class="balance"> <span class="amount" id="send_select_balance_usdt_bnb">0</span> <span class="usd-value" id="send_select_usd_usdt_bnb">$0.00</span> </div> </div> <div class="crypto-list-item" data-coin="USDT" data-network="Tron" data-asset-id="usdt_tron" data-icon-src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT on Tron" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1958.png" alt="Tron Overlay" class="coin-overlay-icon tron-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag tron-network-tag">Tron</span> </div> </div> <div class="balance"> <span class="amount" id="send_select_balance_usdt_tron">0</span> <span class="usd-value" id="send_select_usd_usdt_tron">$0.00</span> </div> </div> <div class="crypto-list-item" data-coin="USDT" data-network="Ethereum" data-asset-id="usdt_eth" data-icon-src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png"> <div class="coin-icon-wrapper usdt-circular-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT on Ethereum" class="coin-icon main-asset-icon"> <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png" alt="Ethereum Overlay" class="coin-overlay-icon eth-chain-overlay"> </div> <div class="info"> <div class="name-network-line"> <span class="name main-token-name">USDT</span> <span class="network-tag eth-network-tag">Ethereum</span> </div> </div> <div class="balance"> <span class="amount" id="send_select_balance_usdt_eth">0</span> <span class="usd-value" id="send_select_usd_usdt_eth">$0.00</span> </div> </div> </div> </main> </div>
+        <div id="screen-send-details" class="screen" data-coin-to-send="" data-asset-id-to-send="" data-network-to-send="">
+            <header class="app-header header-with-back">
+                <i class="fas fa-arrow-left" onclick="goBack()"></i>
+                <h2 id="send-details-title">Send Coin</h2>
+                <div></div>
+            </header>
+            <main class="content send-details-content">
+                <div class="send-form-container">
+                    <div class="input-group">
+                        <label for="send-address">Address or Domain Name</label>
+                        <div class="input-field-wrapper address-input-wrapper">
+                            <input type="text" id="send-address" placeholder="Search or Enter">
+                            <div class="input-actions">
+                                <button class="paste-btn-inline">Paste</button>
+                                <i class="fas fa-address-book input-action-icon"></i>
+                                <img src="https://cdn-icons-png.flaticon.com/128/6927/6927609.png" alt="Scan QR" class="input-action-icon" style="width: 22px; height: 22px; cursor:pointer;" onclick="alert('QR Scanner for address input not implemented');">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="send-amount">Amount</label>
+                        <div class="input-field-wrapper amount-input-wrapper">
+                            <input type="number" id="send-amount" placeholder="Coin Amount">
+                            <div class="input-actions">
+                                <span class="token-symbol-inline" id="send-token-symbol">COIN</span>
+                                <button class="max-btn-inline">Max</button>
+                            </div>
+                        </div>
+                        <span class="approx-usd-value" id="send-approx-usd">≈ $0.00</span>
+                    </div>
+                </div>
+                <button class="send-next-button disabled-state" id="sendDetailsNextButton" disabled>Next</button>
+            </main>
+        </div>
+        <div id="screen-transfer-confirmation" class="screen"> <header class="app-header header-with-back"> <i class="fas fa-times" onclick="goBack()"></i> <h2>Transfer</h2> <i class="fas fa-cog header-action-icon"></i> </header> <main class="content transfer-confirmation-content"> <div class="transfer-amount-section"> <div class="transfer-coin-amount" id="confirmTransferCoinAmount"></div> <div class="transfer-usd-equivalent" id="confirmTransferUsdEquivalent"></div> </div> <div class="transfer-details-list"> <div class="transfer-detail-item"> <span class="detail-label">Asset</span> <span class="detail-value" id="confirmAsset"></span> </div> <div class="transfer-detail-item"> <span class="detail-label">Wallet</span> <span class="detail-value" id="confirmWallet"></span> </div> <div class="transfer-detail-item"> <span class="detail-label">To</span> <span class="detail-value" id="confirmToAddress"></span> </div> <div class="transfer-detail-item"> <span class="detail-label">Network fee <i class="fas fa-info-circle fee-info-icon"></i></span> <span class="detail-value" id="confirmNetworkFee"></span> </div> <div class="transfer-detail-item"> <span class="detail-label">Max Total</span> <span class="detail-value" id="confirmMaxTotal"></span> </div> </div> <div class="fee-warning" id="feeWarningMessage" style="display: none;"> <i class="fas fa-exclamation-circle"></i> <span>You don't have enough <span id="feeWarningCoin"></span> to cover network fees.</span> </div> </main> <footer class="transfer-confirmation-footer"> <button class="confirm-final-action-button" id="confirmSendFinalButton">Confirm</button> <button class="btn-secondary-app" id="topUpFeeButton" style="display: none;">Top up <span id="topUpFeeCoin"></span></button> </footer> </div>
+        <div id="screen-buy" class="screen"> <header class="app-header header-with-back"> <i class="fas fa-arrow-left" onclick="goBack()"></i> <h2>Buy Coin</h2> <div></div> </header> <main class="content"> <p style="text-align: center; padding-top: 50px;">Buy Coins Screen (Under Construction)</p> </main> </div>
+        <div id="screen-discover" class="screen"> <header class="app-header"> <h2>Discover</h2> </header> <main class="content"> <p style="text-align: center; padding-top: 50px;">Discover Screen (Under Construction)</p> </main> </div>
+        
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('screen-home')"> <i class="fas fa-home"></i><span>Home</span> </button>
+            <button class="nav-item" onclick="navigateTo('screen-trending-tokens')"> <i class="fas fa-chart-line"></i><span>Trending</span> </button>
+            <button class="nav-item" onclick="navigateTo('screen-swap')"> <i class="fas fa-exchange-alt"></i><span>Swap</span> </button>
+            <button class="nav-item" onclick="navigateTo('screen-earn')"> <i class="fas fa-star"></i><span>Earn</span> </button>
+            <button class="nav-item" onclick="navigateTo('screen-discover')"> <i class="fas fa-compass"></i><span>Discover</span> </button>
+        </nav>
+
+        <div id="processingModal" class="modal-overlay" style="display: none;"> <div class="processing-modal-content"> <button class="close-processing-modal" onclick="closeProcessingModal()">×</button> <div class="processing-animation-container"> <img src="https://i.imgur.com/NOwLO9A.png" alt="Processing Animation" class="processing-gif"> </div> <h3 class="processing-title">Processing...</h3> <p class="processing-description"> Transaction in progress! Blockchain validation is underway. This may take a few minutes. </p> <button class="view-transaction-details-btn" id="viewTransactionDetailsBtn"> Transaction details </button> </div> </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
